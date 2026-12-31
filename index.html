@@ -104,6 +104,7 @@ html.app #app{padding-top:calc(16px + var(--st,0px));padding-bottom:calc(120px +
 @media(min-width:1000px){.desk #app{max-width:1120px;padding-top:24px}.desk .topbar,.desk nav.seg{max-width:none}.desk nav.seg button{display:flex;justify-content:center;align-items:center;gap:10px;font-size:15px}.desk nav.seg button:has(i){gap:20px}
 .desk main{max-width:680px;margin:0 auto}.desk main[data-v=dag]{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(29,min-content) 1fr;column-gap:20px;align-items:start}.desk main[data-v=dag]>*{grid-column:1}.desk main[data-v=dag]>.ag{grid-column:2;grid-row:1/span 30}.desk .fan{margin:0}
 .desk .bar{pointer-events:none}.desk .bar>div{max-width:360px;pointer-events:auto}}
+.evt{display:grid;gap:6px;flex:1;min-width:0}.evt .chips{margin:0!important}#toast .evt span{padding:4px 6px}#toast .evt .chip{background:var(--bg);color:var(--ink);border:0;padding:8px 14px}#toast .evt>button{justify-self:end}
 </style></head><body>
 <div id="app"><p class="muted" style="text-align:center;padding:40px 0">Je taken worden opgehaald…</p></div>
 <div id="pop"></div><div id="toast" role="status"></div>
