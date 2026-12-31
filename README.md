@@ -8,4 +8,6 @@ Adres: https://muljoeri.github.io/lacune/
 - **Koppelen:** tik in de app op je telefoon op het tandwiel, kies *Koppel een computer* en neem de code hier over.
 - **Gegevens:** taken en afspraken gaan versleuteld via Firebase. De sleutel volgt uit de koppelcode en staat alleen op je eigen apparaten, niet in deze repository.
 
+`lacune.apk` en `versie.json` zijn de Android-app; telefoons met toestemming halen nieuwe versies hier zelf op.
+
 De bestanden hier worden gebouwd vanuit een aparte repository. Pas ze hier niet met de hand aan.
