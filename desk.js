@@ -1,9 +1,9 @@
-window.PAX_URL="https://pax-jmul-default-rtdb.europe-west1.firebasedatabase.app";
+window.LACUNE_URL="https://pax-jmul-default-rtdb.europe-west1.firebasedatabase.app";
 // Brug voor de computer: geeft het scherm dezelfde bouwstenen als op de telefoon, maar dan uit de koppeling
-(()=>{const{Sync,keys,good}=PaxSync,url=window.PAX_URL,J=JSON.stringify;document.documentElement.classList.add('desk');
+(()=>{const{Sync,keys,good}=LacuneSync,url=window.LACUNE_URL,J=JSON.stringify;document.documentElement.classList.add('desk');
 const idb=(m,f)=>new Promise((ok,no)=>{const o=indexedDB.open('pax',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>no(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction('kv',m),r=f(t.objectStore('kv'));t.oncomplete=()=>{d.close();ok(r?.result)};t.onerror=()=>{d.close();no(t.error)}}});
 const get=k=>idb('readonly',s=>s.get(k)),set=o=>idb('readwrite',s=>{for(const[k,v]of Object.entries(o))v===null?s.delete(k):s.put(v,k)});
-let sy=null,ready,dub=false,st;const go=new Promise(r=>{ready=r}),subs=new Set(),watch=new Set(),D=window.PaxDesk={st:()=>dub?'dubbel':sy?sy.st:st||'los',at:()=>sy?.at,fresh(){}};
+let sy=null,ready,dub=false,st;const go=new Promise(r=>{ready=r}),subs=new Set(),watch=new Set(),D=window.LacuneDesk={st:()=>dub?'dubbel':sy?sy.st:st||'los',at:()=>sy?.at,fresh(){}};
 const all=()=>{subs.forEach(g=>g());watch.forEach(g=>g());D.fresh()};
 // Bewaarde stand: versleuteld met de koppelsleutel, zodat er geen leesbare taken op de schijf staan
 const seal=async(k,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return{iv,c:await crypto.subtle.encrypt({name:'AES-GCM',iv},k.aes,new TextEncoder().encode(J(o)))}},unseal=async(k,b)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.iv},k.aes,b.c)));

@@ -48,5 +48,5 @@ class Sync{
   this.iv=setInterval(()=>{if(this.es.readyState===2)open();if(this.es.readyState!==1||this.st!=='ok')this.poke(0)},60000)}
  stop(){this.es?.close();clearInterval(this.iv);clearTimeout(this.t)}
 }
-root.PaxSync={Sync,keys,norm,good,merge,eq};
+root.LacuneSync={Sync,keys,norm,good,merge,eq};
 })(typeof window==='undefined'?globalThis:window);

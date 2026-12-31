@@ -1,8 +1,8 @@
-# Pax
+# Lacune
 
-Planner voor agenda en taken, voor op de computer. Werkt samen met de Pax-app op je telefoon.
+Planner voor agenda en taken, voor op de computer. Werkt samen met de Lacune-app op je telefoon.
 
-Adres: https://muljoeri.github.io/pax/
+Adres: https://muljoeri.github.io/lacune/
 
 - **Installeren:** open het adres in Chrome of Edge en klik in de adresbalk op het installatie-icoon.
 - **Koppelen:** tik in de app op je telefoon op het tandwiel, kies *Koppel een computer* en neem de code hier over.
