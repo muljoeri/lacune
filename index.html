@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Pax</title>
-<meta name="claude:search" content="Persoonlijke planner-app in het Nederlands. Je spreekt of typt taken in, of plakt een bericht, en krijgt een voorstel volgens de 2- en 30-minutenregel: meteen doen, takenlijst of een blok in de agenda. Met een waaier van taken, dagagenda, inbox, prioriteiten en een weekreview op zondag. Zachte aardetinten met ronde witte kaarten. Ook wel: takenlijst, to-do app, agenda, weekplanner.">
+<meta name="claude:search" content="Persoonlijke planner-app in het Nederlands. Je spreekt of typt taken in, of plakt een bericht, en krijgt een voorstel meteen doen, op de takenlijst of als afspraak in de agenda. Met een afvinklijst, dagagenda, inbox, prioriteiten en een weekreview op zondag. Zachte aardetinten met ronde witte kaarten. Ook wel: takenlijst, to-do app, agenda, weekplanner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://pax-jmul-default-rtdb.europe-west1.firebasedatabase.app https://*.europe-west1.firebasedatabase.app; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f3ed"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -52,15 +52,6 @@ textarea{display:block;resize:vertical}input:focus,select:focus,textarea:focus{o
 input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--s-ink);flex:none}
 label{display:block;font-weight:600;font-size:14px}label>*{margin-top:5px;font-weight:400;font-size:17px}label.ck{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:500;min-height:44px}label.ck>*{margin:0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-/* Waaier */
-.fan{--w:min(236px,64vw);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:12px calc(50% - var(--w)/2) 28px;margin:0 -16px;scrollbar-width:none;position:relative;isolation:isolate}
-.fan::-webkit-scrollbar{display:none}
-.dish{--d:0;--ad:0;flex:0 0 var(--w);scroll-snap-align:center;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 12px 30px rgba(51,40,31,.12);transform:translateY(calc(var(--ad)*16px)) rotate(calc(var(--d)*5deg)) scale(calc(1 - var(--ad)*.09));transform-origin:50% 120%;will-change:transform}
-.dish+.dish{margin-left:-40px}
-.dish .im{border:0;height:104px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--brique-soft);color:var(--brique-ink);width:100%}
-.dish .im.k1{background:var(--salie-soft);color:var(--salie-ink)}.dish .im.k2{background:var(--oker-soft);color:var(--oker-ink)}.dish .im.k3{background:var(--duif-soft);color:var(--duif-ink)}
-.dish .im .ic{width:38px;height:38px;stroke-width:1.4}.dish .im b{font:italic 700 30px Georgia,"Iowan Old Style",Palatino,serif}
-.dish>div{display:flex;flex-direction:column;flex:1;gap:8px;padding:14px;align-items:flex-start}.dish h4{font-size:16px;line-height:1.3}.dish .why{flex:1}
 .why{font-size:14px;color:var(--muted);line-height:1.35}
 /* Gedaan-knop, zoals Gekookt! */
 .gd{display:inline-flex;align-items:center;gap:8px;padding:6px 18px 6px 12px;min-height:46px;border:0;border-radius:999px;background:#b65a3c;color:#fff;font:italic 700 18px Georgia,"Iowan Old Style",Palatino,serif;box-shadow:0 3px 0 #8f4329;transition:transform .12s,box-shadow .12s}
@@ -97,12 +88,11 @@ label{display:block;font-weight:600;font-size:14px}label>*{margin-top:5px;font-w
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:min(94vw,470px);background:var(--ink);color:var(--bg);border-radius:20px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;z-index:60}#toast:empty{display:none}#toast span{flex:1;padding:6px 10px 6px 0}#toast button,#toast a{border:0;border-radius:999px;background:var(--oker-mid);color:var(--ink);font-weight:700;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;flex:none}
 .sp{width:20px;height:20px;border-radius:50%;border:3px solid var(--s-soft);border-top-color:var(--s-ink);animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
-@media(min-width:680px){.fan{margin:0;mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html.app #app{padding-top:calc(16px + var(--st,0px));padding-bottom:calc(120px + var(--sb,0px))}html.app .bar{padding-bottom:calc(12px + var(--sb,0px))}html.app #toast{bottom:calc(92px + var(--sb,0px))}html.app #pop{padding-top:calc(14px + var(--st,0px));padding-bottom:calc(14px + var(--sb,0px))}html.app #pop>div{max-height:100%}html.app body{user-select:none;-webkit-user-select:none}html.app :is(input,textarea){user-select:text;-webkit-user-select:text}
 .code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}input.code{text-transform:uppercase}
 @media(min-width:1000px){.desk #app{max-width:1120px;padding-top:24px}.desk .topbar,.desk nav.seg{max-width:none}.desk nav.seg button{display:flex;justify-content:center;align-items:center;gap:10px;font-size:15px}.desk nav.seg button:has(i){gap:20px}
-.desk main{max-width:680px;margin:0 auto}.desk main[data-v=dag]{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(29,min-content) 1fr;column-gap:20px;align-items:start}.desk main[data-v=dag]>*{grid-column:1}.desk main[data-v=dag]>.ag{grid-column:2;grid-row:1/span 30}.desk .fan{margin:0}
+.desk main{max-width:680px;margin:0 auto}.desk main[data-v=dag]{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(29,min-content) 1fr;column-gap:20px;align-items:start}.desk main[data-v=dag]>*{grid-column:1}.desk main[data-v=dag]>.ag{grid-column:2;grid-row:1/span 30}
 .desk .bar{pointer-events:none}.desk .bar>div{max-width:360px;pointer-events:auto}}
 .evt{display:grid;gap:6px;flex:1;min-width:0}.evt .chips{margin:0!important}#toast .evt span{padding:4px 6px}#toast .evt .chip{background:var(--bg);color:var(--ink);border:0;padding:8px 14px}#toast .evt>button{justify-self:end}
 </style></head><body>
